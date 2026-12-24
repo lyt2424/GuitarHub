@@ -22,6 +22,7 @@ struct LaunchView: View {
     @EnvironmentObject private var hub: DeviceHub
     @State private var showSettings = false
     @State private var showDevices = false
+    @State private var showNameEditor = false
 
     var body: some View {
         NavigationStack {
@@ -71,6 +72,13 @@ struct LaunchView: View {
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button {
+                        showNameEditor = true
+                    } label: {
+                        Label("编辑名称", systemImage: "square.and.pencil")
+                    }
+                }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
                         showSettings = true
@@ -84,6 +92,9 @@ struct LaunchView: View {
             }
             .sheet(isPresented: $showDevices) {
                 DeviceView().environmentObject(hub)
+            }
+            .sheet(isPresented: $showNameEditor) {
+                BoardNameEditorView()
             }
             .onAppear {
                 // 演出时不要自动息屏
