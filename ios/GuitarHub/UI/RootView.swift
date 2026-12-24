@@ -72,14 +72,12 @@ struct LaunchView: View {
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
+                ToolbarItemGroup(placement: .navigationBarTrailing) {
                     Button {
                         showNameEditor = true
                     } label: {
                         Label("编辑名称", systemImage: "square.and.pencil")
                     }
-                }
-                ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
                         showSettings = true
                     } label: {
